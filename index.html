@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Note Application</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">✎</span><span>Quick-Note</span></div>
+      <span class="subtitle">Your thoughts, organized.</span>
+    </header>
+
+    <section class="workspace">
+      <section class="editor-panel">
+        <div class="section-heading">
+          <h1>New Note</h1>
+          <span class="hint">Write something worth remembering</span>
+        </div>
+        <form id="note-form">
+          <textarea id="note-content" placeholder="Type your note here..." maxlength="5000" required></textarea>
+          <div class="editor-footer">
+            <span id="char-count">0 / 5000</span>
+            <div class="actions">
+              <button type="button" id="cancel-edit" class="button secondary hidden">Cancel</button>
+              <button type="submit" id="save-button" class="button primary">＋ Save Note</button>
+            </div>
+          </div>
+          <p id="status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="flow-note">
+          <span class="flow-step">Save Note</span><span class="arrow">→</span>
+          <span class="flow-step backend">Python Backend</span><span class="arrow">→</span>
+          <span class="flow-step database">SQLite Database</span>
+        </div>
+      </section>
+
+      <section class="notes-panel">
+        <div class="notes-heading">
+          <div>
+            <h2>Your Saved Notes</h2>
+            <p>Everything you save, in one place.</p>
+          </div>
+          <span id="note-count" class="count">0 notes</span>
+        </div>
+        <div id="notes-list" class="notes-list">
+          <div class="empty-state">Loading your notes…</div>
+        </div>
+      </section>
+    </section>
+    <footer>Quick-Note · Notes are saved locally in the application database.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
